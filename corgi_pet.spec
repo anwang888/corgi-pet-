@@ -11,7 +11,6 @@ block_cipher = None
 sep = ';' if sys.platform == 'win32' else ':'
 datas = [
     ('corgi.png', '.'),
-    ('words.json', '.'),
 ]
 
 a = Analysis(

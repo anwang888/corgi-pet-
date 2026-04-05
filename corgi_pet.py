@@ -19,11 +19,18 @@ import time
 import wave
 from datetime import datetime
 
-SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-BARK_FILE = os.path.join(SCRIPT_DIR, "bark.wav")
-WORDS_FILE = os.path.join(SCRIPT_DIR, "words.json")
-CORGI_IMG_FILE = os.path.join(SCRIPT_DIR, "corgi.png")
-STATE_FILE = os.path.join(SCRIPT_DIR, "state.json")
+# Resource paths (handle PyInstaller bundling)
+if getattr(sys, 'frozen', False):
+    _BUNDLE_DIR = sys._MEIPASS  # PyInstaller temp dir
+    _APP_DIR = os.path.dirname(sys.executable)  # exe directory for state
+else:
+    _BUNDLE_DIR = os.path.dirname(os.path.abspath(__file__))
+    _APP_DIR = _BUNDLE_DIR
+
+BARK_FILE = os.path.join(_APP_DIR, "bark.wav")
+WORDS_FILE = os.path.join(_APP_DIR, "words.json")
+CORGI_IMG_FILE = os.path.join(_BUNDLE_DIR, "corgi.png")
+STATE_FILE = os.path.join(_APP_DIR, "state.json")
 
 COSTUME_OPTIONS = ["none", "hat", "sunglasses", "scarf", "full"]
 IDLE_TIMEOUT = 300  # 5 minutes to sleep
